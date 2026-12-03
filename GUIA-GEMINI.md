@@ -1,6 +1,6 @@
 # Texto Natural — revisão editorial com IA
 
-Aplicativo Windows **Texto Natural 1.0.1**, desenvolvido por **Frederico Couto**, para revisão editorial com APIs de Gemini, OpenAI (ChatGPT), Claude, OpenRouter, DeepSeek, Groq, Mistral, xAI (Grok), Meta Model API, Amazon Bedrock, Microsoft Foundry e Cohere. Abra **Texto Natural 1.0.1.exe**. Esta versão é separada do laboratório offline e não depende de um modelo instalado no computador.
+Aplicativo Windows **Texto Natural 1.1.0**, desenvolvido por **Frederico Couto**, para revisão editorial com APIs de Gemini, OpenAI (ChatGPT), Claude, OpenRouter, DeepSeek, Groq, Mistral, xAI (Grok), Meta Model API, Amazon Bedrock, Microsoft Foundry e Cohere. Abra **Texto Natural 1.1.0.exe**. Esta versão é separada do laboratório offline e não depende de um modelo instalado no computador.
 
 ## Uso
 
@@ -72,10 +72,10 @@ A metodologia editorial opcional foi adaptada do repositório [ViniciusStanula/Z
 
 ## Código e teste
 
-Código da interface e Gemini: Nuvem.cs; histórico, proteção e revisão: Revisao.cs; adaptadores de provedores: Provedores.cs; utilidades: Laboratorio.cs; metadados de versão: AssemblyInfo.cs. Requer .NET Framework 4.x no Windows. Executável sem assinatura digital. Leia também `REVISAO-SEGURANCA.md` e `HISTORICO-VERSOES.md`. Compilação:
+Código da interface e Gemini: Nuvem.cs; histórico, proteção e revisão: Revisao.cs; checagem de padrões acrescentados: Estilo.cs; adaptadores de provedores: Provedores.cs; utilidades: Laboratorio.cs; metadados de versão: AssemblyInfo.cs (a versão exibida na janela vem daqui). Requer .NET Framework 4.x no Windows. Executável sem assinatura digital. Leia também `REVISAO-SEGURANCA.md` e `HISTORICO-VERSOES.md`. Compilação, com as verificações locais, gerando `build\Texto Natural <versão>.exe`:
 
 ```powershell
-& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /main:CloudForm /out:"Texto Natural 1.0.1.exe" /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.Core.dll /reference:System.Web.Extensions.dll /reference:System.Security.dll /reference:System.Net.Http.dll Nuvem.cs Laboratorio.cs Revisao.cs Provedores.cs AssemblyInfo.cs
+powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
 `--test` executa testes locais, sem internet. `--live-test` envia uma revisão curta fictícia ao Google usando a chave configurada; pode consumir cota/cobrança e grava o resultado em teste-api.txt. O pacote contém os resultados da validação realizada, sem credenciais.

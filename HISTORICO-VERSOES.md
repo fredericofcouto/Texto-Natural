@@ -2,7 +2,9 @@
 
 As versões do aplicativo seguem **MAJOR.MINOR.PATCH**: mudanças grandes de compatibilidade aumentam MAJOR; recursos novos aumentam MINOR; correções aumentam PATCH. O número do arquivo de sessão é separado e controla a compatibilidade dos dados salvos.
 
-## Não lançado
+## 1.1.0 — 3 de dezembro de 2026
+
+Versão MINOR porque acrescenta um recurso (a checagem local de padrões); as demais mudanças são correções. A revisão de segurança publicada cobre a 1.0.1 e ainda não foi refeita para esta versão.
 
 - Avisos da interface que citavam só Google/Gemini agora se referem ao provedor selecionado.
 - Na abertura, cada provedor usa o próprio modelo salvo ou o padrão dele (o `model.txt` legado vale só para o Gemini); erros de leitura da configuração aparecem na barra de status em vez de apagar a chave silenciosamente.

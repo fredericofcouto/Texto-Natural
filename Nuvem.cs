@@ -91,7 +91,7 @@ public partial class CloudForm:Form {
     static RichTextBox Editor(){return new RichTextBox{Dock=DockStyle.Fill,Font=new Font("Segoe UI",11),BorderStyle=BorderStyle.FixedSingle,DetectUrls=false,BackColor=Color.White};}
     static Label LabelText(string text,int size){return new Label{Text=text,Font=new Font("Segoe UI",size,size>=20?FontStyle.Bold:FontStyle.Regular),Dock=DockStyle.Fill,ForeColor=Color.FromArgb(25,39,58)};}
     public CloudForm(){
-        Text="Texto Natural 1.0.1 — revisão editorial com IA";Size=new Size(1200,880);MinimumSize=new Size(1000,740);StartPosition=FormStartPosition.CenterScreen;Font=new Font("Segoe UI",10);BackColor=Color.FromArgb(246,247,249);
+        Text="Texto Natural "+Application.ProductVersion+" — revisão editorial com IA";Size=new Size(1200,880);MinimumSize=new Size(1000,740);StartPosition=FormStartPosition.CenterScreen;Font=new Font("Segoe UI",10);BackColor=Color.FromArgb(246,247,249);
         string startupWarning="";string dir=Path.GetDirectoryName(KeyStore.PathName);
         try{string pfile=Path.Combine(dir,"provider.txt");if(File.Exists(pfile)){string saved=File.ReadAllText(pfile).Trim();if(ApiProviders.IsKnown(saved))provider=saved;}}catch(Exception){startupWarning+=" Não foi possível ler o provedor salvo; usando Gemini.";}
         // Each provider keeps its own model file; model.txt is the legacy Gemini-only file.

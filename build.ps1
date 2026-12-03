@@ -12,8 +12,14 @@ $refs = '/r:System.dll', '/r:System.Core.dll', '/r:System.Drawing.dll', '/r:Syst
         '/r:System.Net.Http.dll', '/r:System.Security.dll', '/r:System.Web.Extensions.dll'
 $app = 'Nuvem.cs', 'Provedores.cs', 'Revisao.cs', 'Estilo.cs', 'Laboratorio.cs', 'AssemblyInfo.cs' | ForEach-Object { Join-Path $root $_ }
 
-Write-Host 'Compilando aplicativo...'
-& $csc /nologo /utf8output /codepage:65001 /optimize+ /target:winexe /main:CloudForm "/out:$out\TextoNatural.exe" $refs $app
+# The version lives only in AssemblyInfo.cs; the window title and the file name follow it.
+$info = Get-Content (Join-Path $root 'AssemblyInfo.cs') -Raw -Encoding UTF8
+if ($info -notmatch 'AssemblyInformationalVersion\("([^"]+)"\)') { throw 'Versão não encontrada em AssemblyInfo.cs' }
+$version = $Matches[1]
+$exe = Join-Path $out "Texto Natural $version.exe"
+
+Write-Host "Compilando aplicativo $version..."
+& $csc /nologo /utf8output /codepage:65001 /optimize+ /target:winexe /main:CloudForm "/out:$exe" $refs $app
 if ($LASTEXITCODE -ne 0) { throw 'Falha ao compilar o aplicativo.' }
 
 Write-Host 'Compilando testes...'
@@ -28,4 +34,4 @@ try {
     Get-Content .\resultado-testes-refinos.txt -Encoding UTF8
 } finally { Pop-Location }
 if ($code -ne 0) { throw 'Testes falharam.' }
-Write-Host "OK: build\TextoNatural.exe"
+Write-Host "OK: $exe"
