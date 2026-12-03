@@ -21,3 +21,13 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 As orientações de fidelidade factual, adaptação por gênero e revisão contextual de padrões editoriais foram inspiradas na skill [`humanizar`](https://github.com/fabricioctelles/skills/tree/main/skills/humanizar), versão 1.7.0, copyright ft.ia.br, disponibilizada sob a licença Apache-2.0. O Texto Natural contém uma adaptação própria e resumida dessas ideias na instrução editorial enviada ao provedor selecionado; não inclui os arquivos de referência nem reproduz a skill completa. A adaptação foi ajustada para uma única chamada, preservar o texto-fonte e não usar pontuação de detectores como critério.
 
 Repositório e licença de origem: https://github.com/fabricioctelles/skills · https://www.apache.org/licenses/LICENSE-2.0
+
+## Catálogos de padrões de escrita de IA
+
+A instrução editorial concreta (exemplos de ênfases vazias, conectivos empilhados, decalques do inglês, contrastes forçados etc.) e a checagem local em `Estilo.cs` foram informadas pela leitura destes catálogos públicos, todos sob licença MIT:
+
+- [blader/humanizer](https://github.com/blader/humanizer), baseado no guia "Signs of AI writing" da Wikipedia (WikiProject AI Cleanup).
+- [Esl1h/humanize-br](https://github.com/Esl1h/humanize-br), em português do Brasil, incluindo a separação entre padrões para corrigir e para vigiar.
+- [eurafaeldecarvalho/humanizer-pt-br](https://github.com/eurafaeldecarvalho/humanizer-pt-br), em português do Brasil.
+
+O Texto Natural não copia arquivos, textos de catálogo nem código desses repositórios. As expressões regulares e a redação dos avisos são próprias; as expressões vigiadas são construções comuns da língua. A checagem só aponta padrões que a revisão acrescentou em relação ao original e não é detector de autoria.

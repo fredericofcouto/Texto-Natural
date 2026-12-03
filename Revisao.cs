@@ -53,6 +53,7 @@ public static class RevisionTools {
         string namesPattern=@"\b[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]+(?:\s+(?:de|da|do|dos|das))?(?:\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]+)+\b";
         var namesBefore=Regex.Matches(before,namesPattern).Cast<Match>().Select(x=>x.Value);var namesAfter=Regex.Matches(after,namesPattern).Cast<Match>().Select(x=>x.Value);
         if(!namesBefore.SequenceEqual(namesAfter))lines.Add("Possíveis nomes ou responsáveis alterados: confira a atribuição das ações. Este sinal usa apenas sequências de palavras com iniciais maiúsculas e pode gerar falsos alertas.");
+        string style=StylePatterns.Report(before,after);if(style.Length>0)lines.Add(style);
         if(before!=after)lines.Add("Confira quem realiza cada ação e a qual afirmação os números e as fontes se referem. A análise local não reconhece todos os responsáveis nem garante equivalência semântica.");
         return string.Join("\r\n",lines);
     }

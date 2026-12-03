@@ -9,7 +9,9 @@ As versões do aplicativo seguem **MAJOR.MINOR.PATCH**: mudanças grandes de com
 - Abrir sessão ou carregar uma geração do histórico avisa quando o provedor muda; sessões de um provedor removido mantêm o provedor atual.
 - Marcadores de proteção só são reconhecidos com o código aleatório da própria chamada.
 - TLS 1.2 garantido sem desativar versões mais novas.
-- `build.ps1` compila o aplicativo e roda as verificações locais (35) na pasta `build\`.
+- `build.ps1` compila o aplicativo e roda as verificações locais (36) na pasta `build\`.
+- Instrução editorial Zero-Lero ficou concreta: exemplos de ênfases vazias, conectivos empilhados, locuções longas, vocabulário inflado, decalques do inglês, contrastes forçados, falsas revelações e fórmulas de abertura e fecho. Pede para não remover ressalvas, fontes ou atribuições nem acrescentar negrito, títulos, emoji ou travessões.
+- Nova checagem local (`Estilo.cs`): a Conferência e a tela de alterações avisam quando a revisão acrescentou padrões mecânicos que não estavam no original; autoridade vaga nova ("estudos mostram") aparece como alerta de fidelidade.
 
 ## 1.0.1 — 2 de novembro de 2026
 

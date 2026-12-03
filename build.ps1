@@ -10,7 +10,7 @@ if (-not (Test-Path $csc)) { throw "Compilador C# do .NET Framework 4 não encon
 New-Item -ItemType Directory -Force $out | Out-Null
 $refs = '/r:System.dll', '/r:System.Core.dll', '/r:System.Drawing.dll', '/r:System.Windows.Forms.dll',
         '/r:System.Net.Http.dll', '/r:System.Security.dll', '/r:System.Web.Extensions.dll'
-$app = 'Nuvem.cs', 'Provedores.cs', 'Revisao.cs', 'Laboratorio.cs', 'AssemblyInfo.cs' | ForEach-Object { Join-Path $root $_ }
+$app = 'Nuvem.cs', 'Provedores.cs', 'Revisao.cs', 'Estilo.cs', 'Laboratorio.cs', 'AssemblyInfo.cs' | ForEach-Object { Join-Path $root $_ }
 
 Write-Host 'Compilando aplicativo...'
 & $csc /nologo /utf8output /codepage:65001 /optimize+ /target:winexe /main:CloudForm "/out:$out\TextoNatural.exe" $refs $app

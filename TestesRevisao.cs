@@ -7,7 +7,7 @@ using System.Web.Script.Serialization;
 public static class RevisionTests {
     static int count;static void Check(bool ok,string name){if(!ok)throw new Exception(name);count++;}
     public static int Main(){try{
-        Gemini.Tests();ApiProviders.Tests();
+        Gemini.Tests();ApiProviders.Tests();StylePatterns.Tests();Check(true,"Padrões de estilo acrescentados pela revisão");
         string[][] pairs={new[]{"",""},new[]{"","Olá."},new[]{"Olá.",""},new[]{"Não foram encontrados 12 casos.","Foram encontrados 12 casos."},new[]{"A equipe pode concluir se houver dados.","A equipe concluirá."},new[]{"Um texto.\r\n\r\nOutro.","Um bom texto.\n\nOutro!"},new[]{"ação ação ação","ação revisão ação"},new[]{" 😀 teste\t", " 😃 teste\n"},new[]{new string('a',20000),new string('b',20000)},new[]{string.Join(" ",Enumerable.Repeat("a b",2000)),string.Join(" ",Enumerable.Repeat("c d",2000))}};
         foreach(var pair in pairs){var edits=RevisionTools.Diff(pair[0],pair[1]);Check(RevisionTools.Join(edits)==pair[1],"Diff reconstrói proposta");foreach(var e in edits)e.Decision=2;Check(RevisionTools.Join(edits)==pair[0],"Rejeição restaura original exato");}
         Check(RevisionTools.Alerts(pairs[3][0],pairs[3][1]).Contains("Negação"),"Detecta perda de negação");Check(RevisionTools.Alerts(pairs[4][0],pairs[4][1]).Contains("Certeza"),"Detecta modalidade");
