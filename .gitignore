@@ -1,0 +1,14 @@
+# Credenciais e configuração local (nunca versionar)
+.private/
+
+# Binários e pacotes gerados
+build/
+*.exe
+*.zip
+*.pdb
+
+# Saídas dos testes
+testes-*.txt
+teste-api.txt
+resultado-testes-*.txt
+preview-*.png
